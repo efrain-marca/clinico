@@ -1,0 +1,150 @@
+/* Estilos generales con temática hospitalaria */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background: #f8fafc;  /* fondo muy claro, similar a historias clínicas */
+  border-radius: 28px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+  font-family: 'Segoe UI', 'Roboto', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Mensaje "dashboard works!" (puede cambiarse o eliminarse) */
+main > p {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #0b3b5f;     /* azul profundo, corporativo */
+  margin-bottom: 1.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid #2c9cd4;
+  display: inline-block;
+  letter-spacing: -0.3px;
+}
+
+/* Navegación principal: usa grid adaptable */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.2rem;
+  margin-top: 1rem;
+}
+
+/* Estilo de cada enlace como "tarjeta médica" */
+nav a {
+  background-color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 60px;          /* forma de píldora, moderna */
+  color: #1e4a76;
+  border: 1px solid #e2edf7;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Icono simulado con pseudo-elemento (opcional, da toque hospitalario) */
+nav a::before {
+  content: "🏥";
+  font-size: 1rem;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+/* Hover: efecto de elevación y color primario hospitalario */
+nav a:hover {
+  background-color: #eef6fc;
+  border-color: #7fc1e5;
+  color: #0a558c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -8px rgba(28, 128, 184, 0.25);
+}
+
+nav a:active {
+  transform: translateY(1px);
+}
+
+/* Botón de cerrar sesión: conserva la clase btn-danger de bootstrap,
+   pero le añadimos estilos coherentes con la temática */
+nav .btn-danger {
+  background-color: #c4283c;
+  border: none;
+  padding: 0.65rem 1.6rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+  margin-left: auto;   /* empuja el botón a la derecha si hay espacio */
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav .btn-danger::before {
+  content: "🚪";
+  font-size: 1rem;
+}
+
+nav .btn-danger:hover {
+  background-color: #9f1f32;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px -6px rgba(170, 40, 40, 0.3);
+}
+
+nav .btn-danger:active {
+  transform: translateY(1px);
+}
+
+/* Adaptación para pantallas pequeñas (responsive) */
+@media (max-width: 780px) {
+  main {
+    margin: 1rem;
+    padding: 1rem 1.2rem;
+  }
+
+  main > p {
+    font-size: 1.4rem;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav a {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav .btn-danger {
+    margin-left: 0;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Ajuste para que los enlaces según rol se vean ordenados */
+ng-container {
+  display: contents;   /* evita interferir con el flex del nav */
+}
+
+/* Estilo sutil para el foco (accesibilidad) */
+nav a:focus-visible,
+nav .btn-danger:focus-visible {
+  outline: 2px solid #1e6f9f;
+  outline-offset: 2px;
+  border-radius: 40px;
+}

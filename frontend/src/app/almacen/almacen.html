@@ -1,0 +1,224 @@
+<main class="container mt-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary">📦 Gestión de Almacén</h2>
+
+    <button class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCrear"
+            (click)="resetForm()">
+      ➕ Nuevo Producto
+    </button>
+  </div>
+
+  <div class="mb-3">
+    <div class="input-group">
+      <input class="form-control" type="text" placeholder="Buscar productos..." [(ngModel)]="searchQuery" (input)="search()">
+      <button class="btn btn-outline-secondary" type="button" (click)="search()">Buscar</button>
+      <button class="btn btn-outline-secondary" type="button" (click)="searchQuery=''; search()">Limpiar</button>
+    </div>
+  </div>
+
+  
+  <div class="card shadow">
+    <div class="card-body">
+
+      <h5 class="mb-3 text-muted">📋 Lista de Productos</h5>
+
+      <div class="table-responsive">
+        <table class="table table-hover table-striped mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th class="text-start">Nombre</th>
+              <th class="text-center">Stock</th>
+              <th class="text-center">Lote</th>
+              <th class="text-center">Vencimiento</th>
+              <th class="text-center" style="width: 120px;">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let item of almacen">
+              <td class="text-start fw-500">{{ item.nombre }}</td>
+              <td class="text-center">
+                <span class="badge bg-info">{{ item.stock }}</span>
+              </td>
+              <td class="text-center">{{ item.lote }}</td>
+              <td class="text-center">
+                <small class="text-muted">{{ item.fechaVencimiento | date:'dd/MM/yyyy' }}</small>
+              </td>
+              <td class="text-center">
+                <button class="btn btn-warning btn-sm"
+                        (click)="abrirEditar(item)"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalEditar"
+                        title="Editar">
+                  <i class="bi bi-pencil"></i> ✏️
+                </button>
+
+                <button class="btn btn-danger btn-sm ms-1"
+                        (click)="eliminarDirecto(item.id)"
+                        title="Eliminar">
+                  <i class="bi bi-trash"></i> 🗑
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="almacen.length === 0">
+              <td colspan="5" class="text-center py-4 text-muted">
+                <i class="bi bi-inbox"></i> No hay productos registrados
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<div class="modal fade" id="modalCrear" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title fw-bold">➕ Nuevo Producto</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Nombre del Producto *</label>
+          <input type="text" class="form-control"
+                 [(ngModel)]="nombre" 
+                 name="nombre"
+                 placeholder="Ej: Acetaminófeno 500mg"
+                 required>
+          <small class="text-muted d-block mt-1">Nombre corto y descriptivo</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Stock *</label>
+          <input type="text" class="form-control"
+                 [(ngModel)]="stock" 
+                 name="stock"
+                 placeholder="Ej: 100 unidades"
+                 required>
+          <small class="text-muted d-block mt-1">Cantidad disponible</small>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-500">Lote *</label>
+              <input type="number" class="form-control"
+                     [(ngModel)]="lote" 
+                     name="lote"
+                     placeholder="0"
+                     min="0"
+                     required>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-500">Fecha de Vencimiento *</label>
+              <input type="date" class="form-control"
+                     [(ngModel)]="fechaVencimiento" 
+                     name="fechaVencimiento"
+                     required>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer bg-light">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+          ❌ Cancelar
+        </button>
+
+        <button class="btn btn-success"
+                (click)="create()"
+                data-bs-dismiss="modal">
+          ✅ Guardar Producto
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalEditar" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title fw-bold">✏️ Editar Producto</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="alert alert-info" *ngIf="almacenId">
+          <small><strong>ID:</strong> {{ almacenId }}</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Nombre del Producto *</label>
+          <input type="text" class="form-control"
+                 [(ngModel)]="nombre"
+                 name="nombre"
+                 placeholder="Nombre del producto"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-500">Stock *</label>
+          <input type="text" class="form-control"
+                 [(ngModel)]="stock"
+                 name="stock"
+                 placeholder="Cantidad disponible"
+                 required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-500">Lote *</label>
+              <input type="number" class="form-control"
+                     [(ngModel)]="lote"
+                     name="lote"
+                     min="0"
+                     required>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="form-label fw-500">Fecha de Vencimiento *</label>
+              <input type="date" class="form-control"
+                     [(ngModel)]="fechaVencimiento"
+                     name="fechaVencimiento"
+                     required>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer bg-light">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+          ❌ Cancelar
+        </button>
+
+        <button class="btn btn-warning text-dark"
+                (click)="update()"
+                data-bs-dismiss="modal">
+          ✅ Actualizar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,136 @@
+<main class="container mt-4">
+
+  <div class="d-flex justify-content-between mb-4">
+    <h2>📋 Registro de Vacunación</h2>
+
+    <button class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCrear">
+      ➕ Nuevo Registro
+    </button>
+  </div>
+
+  <div class="mb-3">
+    <div class="input-group">
+      <input class="form-control" type="text" placeholder="Buscar registros..." [(ngModel)]="searchQuery" (input)="search()">
+      <button class="btn btn-outline-secondary" type="button" (click)="search()">Buscar</button>
+      <button class="btn btn-outline-secondary" type="button" (click)="searchQuery=''; search()">Limpiar</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="alert alert-info">Cargando...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="card">
+    <div class="card-body">
+
+      <table class="table table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>Paciente</th>
+            <th>Fecha Registro</th>
+            <th>Próxima Cita</th>
+            <th>Atención</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of registros">
+            <td>{{ item.nombrePaciente }} {{ item.apellidosPaciente }}</td>
+            <td>{{ item.fechaRegistro | date:'yyyy-MM-dd' }}</td>
+            <td>{{ item.proximaCita | date:'yyyy-MM-dd' }}</td>
+            <td>{{ item.fechaAtencion | date:'yyyy-MM-dd' }}</td>
+
+            <td>
+              <button class="btn btn-warning btn-sm me-2"
+                      (click)="abrirEditar(item)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#modalEditar">
+                ✏️
+              </button>
+
+              <button class="btn btn-danger btn-sm"
+                      (click)="eliminarDirecto(item.id)">
+                🗑
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="registros.length === 0">
+            <td colspan="5" class="text-center">
+              No hay registros
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL CREAR -->
+<div class="modal fade" id="modalCrear">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5>Nuevo Registro</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input class="form-control mb-2" placeholder="Nombre" [(ngModel)]="nombrePaciente">
+        <input class="form-control mb-2" placeholder="Apellidos" [(ngModel)]="apellidosPaciente">
+
+        <label>Fecha Nacimiento</label>
+        <input type="date" class="form-control mb-2" [(ngModel)]="fechaNacimiento">
+
+        <label>Fecha Registro</label>
+        <input type="date" class="form-control mb-2" [(ngModel)]="fechaRegistro">
+
+        <label>Próxima Cita</label>
+        <input type="date" class="form-control mb-2" [(ngModel)]="proximaCita">
+
+        <label>Fecha Atención</label>
+        <input type="date" class="form-control mb-2" [(ngModel)]="fechaAtencion">
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" (click)="create()" data-bs-dismiss="modal">Guardar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div class="modal fade" id="modalEditar">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-warning">
+        <h5>Editar Registro</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input class="form-control mb-2" [(ngModel)]="nombrePaciente">
+        <input class="form-control mb-2" [(ngModel)]="apellidosPaciente">
+
+        <input type="date" class="form-control mb-2" [(ngModel)]="fechaNacimiento">
+        <input type="date" class="form-control mb-2" [(ngModel)]="fechaRegistro">
+        <input type="date" class="form-control mb-2" [(ngModel)]="proximaCita">
+        <input type="date" class="form-control mb-2" [(ngModel)]="fechaAtencion">
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-warning" (click)="update()" data-bs-dismiss="modal">Actualizar</button>
+      </div>
+
+    </div>
+  </div>
+</div>

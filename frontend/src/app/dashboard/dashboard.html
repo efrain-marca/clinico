@@ -1,0 +1,33 @@
+<main>
+  <p>dashboard works!</p>
+  <nav>
+    <!-- Menús para Admin -->
+    <ng-container *ngIf="authService.isAdmin()">
+      <a routerLink="/almacen">Almacen</a>
+      <a routerLink="/citas">Citas</a>
+      <a routerLink="/esquema-vacu">Esquema de Vacunas</a>
+      <a routerLink="/medicos">Medicos</a>
+      <a routerLink="/pacientes">Pacientes</a>
+      <a routerLink="/registro-vac">Registro de vacunas</a>
+      <a routerLink="/usuarios">Usuarios</a>
+    </ng-container>
+
+    <!-- Menús para Médicos -->
+    <ng-container *ngIf="authService.isMedico()">
+      <a routerLink="/almacen">Almacen</a>
+      <a routerLink="/citas">Citas</a>
+      <a routerLink="/esquema-vacu">Esquema de Vacunas</a>
+      <a routerLink="/medicos">Medicos</a>
+      <a routerLink="/pacientes">Pacientes</a>
+      <a routerLink="/registro-vac">Registro de vacunas</a>
+    </ng-container>
+
+    <!-- Menús para Usuarios normales -->
+    <ng-container *ngIf="authService.isUser()">
+      <a routerLink="/citas">Citas</a>
+      <a routerLink="/esquema-vacu">Esquema de Vacunas</a>
+    </ng-container>
+
+    <button (click)="logout()" class="btn btn-danger ms-3">Cerrar Sesión</button>
+  </nav>
+</main>
